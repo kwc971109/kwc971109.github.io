@@ -151,3 +151,11 @@ table.t td small{color:var(--t-muted)}
 .section-head h2{display:inline-block;padding-bottom:8px;border-bottom:3px solid #4cc8ff}
 .phead .k,.ai-card .k{border-left:3px solid #4cc8ff;clip-path:none}
 .stats li{background:#122b63}
+/* About: 작업 시기 세로 줄 (2026-11-29) */
+.about .intro .timeline.works{margin:26px 0 0}
+.about .intro h3{margin-top:34px}
+.about .intro h3:first-child{margin-top:0}
+.timeline.works em{display:block;font-style:normal;font-size:13px;letter-spacing:.02em;color:var(--accent-ink);margin-bottom:2px}
+.timeline.works b a{color:inherit;text-decoration:none}
+.timeline.works b a:hover{text-decoration:underline}
+.timeline.works span{display:block}
