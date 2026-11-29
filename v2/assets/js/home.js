@@ -72,4 +72,14 @@
     if (!v) return;
     if (watcher) watcher.observe(g); else { load(v); play(v); }
   });
+
+  // AI 활용 칸의 짧은 영상: 화면 근처에 왔을 때만 내려받아 틀고, 화면 밖으로 나가면 멈춘다
+  var aiWatcher = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { load(en.target); play(en.target); } else { en.target.pause(); }
+    });
+  }, { rootMargin: '200px 0px' }) : null;
+  document.querySelectorAll('.ai-video').forEach(function (v) {
+    if (aiWatcher) aiWatcher.observe(v); else { load(v); play(v); }
+  });
 })();

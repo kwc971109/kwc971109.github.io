@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>용이 잠든 땅 | 경원철</title>
-  <meta name="description" content="UE5 오픈월드 '용이 잠든 땅'의 동선 의도와 AI 스튜디오 제작 방식 (개발 중)">
+  <title>용이 잠든 밤 | 경원철</title>
+  <meta name="description" content="UE5 오픈월드 '용이 잠든 밤'의 동선 의도와 AI 스튜디오 제작 방식 (개발 중)">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
   <link rel="stylesheet" href="assets/css/style.css?v=20261028a">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700;1,800&display=swap">
-  <link rel="stylesheet" href="assets/css/theme-color.css?v=20261129a">
+  <link rel="stylesheet" href="assets/css/theme-color.css?v=20261129c">
   <style>
     .th-media.ow-title-media img{aspect-ratio:auto}
     .ow-intro-copy>p:first-child{margin-top:0}
@@ -47,6 +47,20 @@
     .map-embed iframe{display:block;width:100%;height:calc(min(100vw - 32px, 1072px) * 1.164 + 138px);border:1px solid var(--line);border-radius:12px;background:#14120e}
     .case p.map-open{max-width:none;margin:8px 0 0;text-align:right;font-size:14px}
     @media(max-width:900px){.ow-shots,.ow-plan{grid-template-columns:1fr}}
+    .studio{display:grid;gap:8px;margin:22px 0 14px;max-width:980px}
+    .st-node{border:1px solid var(--line);background:var(--surface);padding:16px 20px}
+    .st-node .k{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;color:var(--accent)}
+    .st-node b{display:block;font-size:19px;margin:3px 0 4px}
+    .st-node .d{display:block;color:var(--ink-2);font-size:15px;line-height:1.5}
+    .st-me{border:2px solid var(--accent)}
+    .st-arrow{justify-self:center;width:2px;height:20px;background:var(--accent);position:relative;margin-bottom:6px}
+    .st-arrow::after{content:"";position:absolute;left:-6px;bottom:-7px;border:7px solid transparent;border-top-color:var(--accent);border-bottom:0}
+    .st-parts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+    .st-parts li{border:1px solid var(--line);background:var(--surface-2);padding:12px 8px;text-align:center;font-weight:700;font-size:17px}
+    .st-parts small{display:block;font-weight:500;font-size:12.5px;color:var(--ink-2);margin-top:2px}
+    #ai .facts{max-width:980px}
+    #ai{scroll-margin-top:76px}
+    @media(max-width:640px){.st-parts{grid-template-columns:repeat(2,minmax(0,1fr))}.st-parts li:last-child{grid-column:1/-1}}
   </style>
   <script data-goatcounter="https://kwc971109.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -68,9 +82,9 @@
   <div class="wrap">
     <div class="th-text">
       <a href="index.html#projects">← 전체 프로젝트</a>
-      <h1><span class="cl">용이 잠든 땅</span><span class="wip-badge">개발 중</span></h1>
+      <h1><span class="cl">용이 잠든 밤</span><span class="wip-badge">개발 중</span></h1>
     </div>
-    <figure class="th-media ow-title-media"><img src="assets/img/ow/ow-title-scene.png" alt="참룡산맥 위로 낙하하는 플레이어와 ‘용이 잠든 땅’ 타이틀 로고" width="1932" height="1090"><figcaption>인트로 타이틀 장면 · 개발 중 화면</figcaption></figure>
+    <figure class="th-media ow-title-media"><img src="assets/img/ow/ow-title-night.jpg" alt="참룡산맥 위로 낙하하는 플레이어와 ‘용이 잠든 밤’ 타이틀 로고" width="1932" height="1090"><figcaption>새 타이틀 로고를 얹은 인트로 장면 · 개발 중 화면</figcaption></figure>
     <div class="th-text ow-intro-copy">
       <p>재직 중 만들고 있는 UE5 오픈월드입니다.</p>
       <p class="hero-sub"><strong>현재 빌드</strong> · 사막 보스와 보상 방까지 플레이할 수 있습니다. 비통한 숲은 진입로만 공개했고, 참룡 성채 엔딩은 예정입니다.</p>
@@ -91,13 +105,37 @@
 
     <section id="play" class="block-play" aria-labelledby="ow-highlight-heading">
       <h2 id="ow-highlight-heading">주요 장면 <span class="ow-clip-duration">약 1분 38초</span></h2>
-      <p class="ow-full-link"><a href="https://youtu.be/VT03a5coIzo" target="_blank" rel="noopener" data-goatcounter-click="https://youtu.be/VT03a5coIzo" data-goatcounter-title="용이 잠든 땅 전체 플레이 영상">전체 플레이 영상 (13:49)</a></p>
+      <p class="ow-full-link"><a href="https://youtu.be/VT03a5coIzo" target="_blank" rel="noopener" data-goatcounter-click="https://youtu.be/VT03a5coIzo" data-goatcounter-title="용이 잠든 밤 전체 플레이 영상">전체 플레이 영상 (13:49)</a></p>
       <figure class="clip clip-wide">
-        <video src="assets/media/ow-highlight.mp4" poster="assets/img/ow/ow-highlight-poster.jpg" controls playsinline preload="metadata" width="1280" height="720" aria-label="용이 잠든 땅 주요 장면, 약 1분 38초, 소리 있음">
+        <video src="assets/media/ow-highlight.mp4" poster="assets/img/ow/ow-title-night.jpg" controls playsinline preload="metadata" width="1280" height="720" aria-label="용이 잠든 밤 주요 장면, 약 1분 38초, 소리 있음">
           <a href="assets/media/ow-highlight.mp4">주요 장면 영상 파일 열기</a>
         </video>
         <figcaption>인트로부터 보상방 순간이동까지 · 소리&nbsp;있음</figcaption>
       </figure>
+    </section>
+
+    <section id="ai">
+      <h2>AI 스튜디오로 만드는 방식</h2>
+      <p><span class="cl">게임의 방향과 판정은 제가 하고,</span> <span class="cl">구현은 역할을 나눈 AI 세션들이 맡습니다.</span></p>
+      <div class="studio" role="img" aria-label="디렉터가 기획 의도와 합격 기준을 정하고, 헤드 세션이 시스템·레벨·캐릭터·VFX·QA 세션에 일을 나누는 구조">
+        <div class="st-node st-me"><span class="k">디렉터 · 경원철</span><b>기획 의도와 합격 기준을 정합니다</b><span class="d">동선·배치·연출 판정과 빌드를 직접 플레이하는 QA도 직접 맡습니다.</span></div>
+        <div class="st-arrow" aria-hidden="true"></div>
+        <div class="st-node"><span class="k">헤드 세션 · AI</span><b>파트 세션에 일을 나눕니다</b><span class="d">아래 다섯 파트를 포함해 AI 세션은 모두 10개가 넘습니다.</span></div>
+        <div class="st-arrow" aria-hidden="true"></div>
+        <ul class="st-parts">
+          <li>시스템<small>AI 세션</small></li>
+          <li>레벨<small>AI 세션</small></li>
+          <li>캐릭터<small>AI 세션</small></li>
+          <li>VFX<small>AI 세션</small></li>
+          <li>QA<small>AI 세션</small></li>
+        </ul>
+      </div>
+      <div class="facts">
+        <div><b>직접 하는 일</b><span><span class="sn"><span class="cl">동선·배치·연출 판정과</span> <span class="cl">빌드를 직접 플레이하는 QA를 맡습니다.</span></span> <span class="sn">12번째 빌드까지 제작했습니다.</span></span></div>
+        <div><b>AI로 직접 만든 도구</b><span><span class="sn">배경 식생을 PCG로 자동 배치하는 플러그인,</span> <span class="sn">빌드를 켜서 오류·경고를 한 번에 세는 검사 도구,</span> <span class="sn">동선에서 15초 넘게 비는 구간을 찾는 페이싱 검사,</span> <span class="sn">촬영 스튜디오 등.</span></span></div>
+        <div><b>검수</b><span><span class="sn"><span class="cl">여러 AI 모델로 결과를 교차 검증했고,</span> <span class="cl">저도 작업 중 수시로 에디터에서 직접 플레이하며 확인했습니다.</span></span></span></div>
+        <div><b>규모</b><span>시작한 지 약 한 달, 커밋 1만 3천여 개</span></div>
+      </div>
     </section>
 
     <section id="intent">
@@ -130,7 +168,7 @@
       <p><span class="sn"><span class="cl">세 갈래 길에서 세 지역이 한눈에 보이고,</span> <span class="cl">지하 길은 참룡산맥의 성당으로 모입니다.</span></span> <span class="sn"><span class="cl">엔딩에서는 세 지역의 보물을 모아,</span> <span class="cl">성당의 제단에 바칠 예정입니다.</span></span> <span class="sn">비통한 숲은 아직 개발 중으로 이번에는 진입로만 표기했습니다.</span></p>
       <div class="map-embed">
         <p class="map-hint"><b>루트 지도</b> · 큰 원을 눌러 지역 안 경로 보기</p>
-        <iframe src="openworld-map.html?embed=1" title="용이 잠든 땅 루트 버블 지도 (원을 누르면 펼쳐짐)"></iframe>
+        <iframe src="openworld-map.html?embed=1" title="용이 잠든 밤 루트 버블 지도 (원을 누르면 펼쳐짐)"></iframe>
         <p class="map-open"><a href="openworld-map.html" target="_blank" rel="noopener">새 창에서 크게 보기 ↗</a></p>
       </div>
       <table class="t t-fluid"><tbody>
@@ -173,18 +211,6 @@
         <figure><img src="assets/img/ow/ow-boss-crystal.jpg" alt="결정 사이로 솟아오른 보스 모래 벌레와 체력 바" loading="lazy" width="1600" height="908"><figcaption>보스 시험장 · 결정이 깨지는 효과</figcaption></figure>
         <figure><img src="assets/img/ow/ow-storm-first.jpg" alt="지상으로 올라온 플레이어가 처음 마주한 거대한 결정화 폭풍" loading="lazy" width="1280" height="720"><figcaption>폭풍 VFX 테스트</figcaption></figure>
       </div>
-    </section>
-
-    <section id="ai">
-      <h2>AI 스튜디오로 만드는 방식</h2>
-      <p><span class="cl">게임의 방향과 판정은 제가 하고,</span> <span class="cl">구현은 역할을 나눈 AI 세션들이 맡습니다.</span></p>
-      <table class="t t-fluid"><tbody>
-        <tr><td class="k">지휘</td><td><span class="sn"><span class="cl">헤드 세션 하나가 시스템·레벨·캐릭터·VFX·QA 세션에 일을 나누고,</span> <span class="cl">저는 디렉터로서 기획 의도와 합격 기준을 정합니다.</span></span></td></tr>
-        <tr><td class="k">직접</td><td><span class="sn"><span class="cl">동선·배치·연출 판정과</span> <span class="cl">빌드를 직접 플레이하는 QA를 맡습니다.</span></span> <span class="sn">12번째 빌드까지 제작했습니다.</span></td></tr>
-        <tr><td class="k"><span class="cl">AI로 직접</span> <span class="cl">만든 도구</span></td><td><span class="sn">배경 식생을 PCG로 자동 배치하는 플러그인,</span> <span class="sn">빌드를 켜서 오류·경고를 한 번에 세는 검사 도구,</span> <span class="sn">동선에서 15초 넘게 비는 구간을 찾는 페이싱 검사,</span> <span class="sn">촬영 스튜디오 등.</span></td></tr>
-        <tr><td class="k">검수</td><td><span class="sn"><span class="cl">여러 AI 모델로 결과를 교차 검증했고,</span> <span class="cl">저도 작업 중 수시로 에디터에서 직접 플레이하며 확인했습니다.</span></span></td></tr>
-        <tr><td class="k">규모</td><td>시작한 지 약 한 달, 커밋 1만 2천여 개</td></tr>
-      </tbody></table>
     </section>
 
     <nav class="next-case">
